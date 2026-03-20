@@ -1,0 +1,67 @@
+schemaVersion: "1.0"
+
+package:
+  packageId: "com.globe.games.globe-2048"
+  packageVersion: "1.0.0"
+  packageFormat: "gpk"
+
+game:
+  id: "globe-2048"
+  name: "2048"
+  displayName:
+    zh-CN: "2048"
+    en-US: "2048"
+  description:
+    zh-CN: "滑动合并数字，达到2048！简单上瘾的益智游戏。"
+    en-US: "Slide and merge tiles to reach 2048! Simple and addictive puzzle game."
+  categories:
+    - "puzzle"
+  tags:
+    - "casual"
+    - "numbers"
+    - "brain"
+  icon: "icon.png"
+
+runtime:
+  mode: "single"
+  entry:
+    type: "html"
+    path: "/frontend/index.html"
+  minPlatformVersion: "1.0.0"
+  targetSdkVersion: "1.0.0"
+  supportedDevices:
+    - "mobile"
+    - "tablet"
+  orientation:
+    - "portrait"
+  offlineSupported: true
+
+capabilities:
+  singlePlayer: true
+  multiplayer: false
+  leaderboard: true
+  saveData: true
+  achievements: false
+
+assets:
+  root: "/frontend"
+  basePath: "/frontend/assets"
+
+integration:
+  sdkVersion: "1.0.0"
+  adapter: "standard-singleplayer"
+  events:
+    required:
+      - "game_launch"
+      - "game_ready"
+      - "game_exit"
+
+data:
+  saveSlots: 3
+  maxSaveSizeKb: 128
+  leaderboardKey: "globe-2048"
+
+security:
+  sandboxed: true
+  allowExternalUrls: false
+  allowEval: false

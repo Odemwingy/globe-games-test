@@ -1,0 +1,67 @@
+schemaVersion: "1.0"
+
+package:
+  packageId: "com.globe.games.globe-sudoku"
+  packageVersion: "1.0.0"
+  packageFormat: "gpk"
+
+game:
+  id: "globe-sudoku"
+  name: "Sudoku"
+  displayName:
+    zh-CN: "数独"
+    en-US: "Sudoku"
+  description:
+    zh-CN: "经典数独益智游戏，支持多种难度。"
+    en-US: "Classic Sudoku puzzle game with multiple difficulty levels."
+  categories:
+    - "puzzle"
+  tags:
+    - "brain"
+    - "logic"
+    - "numbers"
+  icon: "icon.png"
+
+runtime:
+  mode: "single"
+  entry:
+    type: "html"
+    path: "/frontend/index.html"
+  minPlatformVersion: "1.0.0"
+  targetSdkVersion: "1.0.0"
+  supportedDevices:
+    - "mobile"
+    - "tablet"
+  orientation:
+    - "portrait"
+  offlineSupported: true
+
+capabilities:
+  singlePlayer: true
+  multiplayer: false
+  leaderboard: true
+  saveData: true
+  achievements: false
+
+assets:
+  root: "/frontend"
+  basePath: "/frontend/assets"
+
+integration:
+  sdkVersion: "1.0.0"
+  adapter: "standard-singleplayer"
+  events:
+    required:
+      - "game_launch"
+      - "game_ready"
+      - "game_exit"
+
+data:
+  saveSlots: 3
+  maxSaveSizeKb: 128
+  leaderboardKey: "globe-sudoku"
+
+security:
+  sandboxed: true
+  allowExternalUrls: false
+  allowEval: false

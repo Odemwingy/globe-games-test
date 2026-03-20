@@ -1,0 +1,67 @@
+schemaVersion: "1.0"
+
+package:
+  packageId: "com.globe.games.globe-chess"
+  packageVersion: "1.0.0"
+  packageFormat: "gpk"
+
+game:
+  id: "globe-chess"
+  name: "Chess"
+  displayName:
+    zh-CN: "国际象棋"
+    en-US: "Chess"
+  description:
+    zh-CN: "经典国际象棋，支持人机对战。"
+    en-US: "Classic chess game with AI opponent."
+  categories:
+    - "board"
+  tags:
+    - "strategy"
+    - "brain"
+    - "classic"
+  icon: "icon.png"
+
+runtime:
+  mode: "single"
+  entry:
+    type: "html"
+    path: "/frontend/index.html"
+  minPlatformVersion: "1.0.0"
+  targetSdkVersion: "1.0.0"
+  supportedDevices:
+    - "mobile"
+    - "tablet"
+  orientation:
+    - "portrait"
+  offlineSupported: true
+
+capabilities:
+  singlePlayer: true
+  multiplayer: false
+  leaderboard: true
+  saveData: true
+  achievements: false
+
+assets:
+  root: "/frontend"
+  basePath: "/frontend/assets"
+
+integration:
+  sdkVersion: "1.0.0"
+  adapter: "standard-singleplayer"
+  events:
+    required:
+      - "game_launch"
+      - "game_ready"
+      - "game_exit"
+
+data:
+  saveSlots: 3
+  maxSaveSizeKb: 128
+  leaderboardKey: "globe-chess"
+
+security:
+  sandboxed: true
+  allowExternalUrls: false
+  allowEval: false

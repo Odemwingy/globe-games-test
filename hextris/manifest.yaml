@@ -1,0 +1,67 @@
+schemaVersion: "1.0"
+
+package:
+  packageId: "com.globe.games.globe-hextris"
+  packageVersion: "1.0.0"
+  packageFormat: "gpk"
+
+game:
+  id: "globe-hextris"
+  name: "Hextris"
+  displayName:
+    zh-CN: "六边形俄罗斯方块"
+    en-US: "Hextris"
+  description:
+    zh-CN: "旋转六边形，匹配下落的方块颜色，消除得分！"
+    en-US: "Rotate the hexagon to match falling block colors and clear lines!"
+  categories:
+    - "arcade"
+  tags:
+    - "casual"
+    - "action"
+    - "puzzle"
+  icon: "icon.png"
+
+runtime:
+  mode: "single"
+  entry:
+    type: "html"
+    path: "/frontend/index.html"
+  minPlatformVersion: "1.0.0"
+  targetSdkVersion: "1.0.0"
+  supportedDevices:
+    - "mobile"
+    - "tablet"
+  orientation:
+    - "portrait"
+  offlineSupported: true
+
+capabilities:
+  singlePlayer: true
+  multiplayer: false
+  leaderboard: true
+  saveData: true
+  achievements: false
+
+assets:
+  root: "/frontend"
+  basePath: "/frontend/assets"
+
+integration:
+  sdkVersion: "1.0.0"
+  adapter: "standard-singleplayer"
+  events:
+    required:
+      - "game_launch"
+      - "game_ready"
+      - "game_exit"
+
+data:
+  saveSlots: 3
+  maxSaveSizeKb: 128
+  leaderboardKey: "globe-hextris"
+
+security:
+  sandboxed: true
+  allowExternalUrls: false
+  allowEval: false
